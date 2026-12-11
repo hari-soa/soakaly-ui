@@ -1,0 +1,67 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/fraunces';
+@import '@fontsource-variable/inter';
+@import '@fontsource/caveat/500.css';
+@import '@fontsource/caveat/700.css';
+
+@theme {
+  --color-paper: #f7f1e5;
+  --color-paper-deep: #efe5d0;
+  --color-card: #fffdf8;
+  --color-ink: #3b2a20;
+  --color-ink-soft: #6f5a4c;
+  --color-line: #e3d6bd;
+  --color-terracotta: #c4572f;
+  --color-terracotta-deep: #a54522;
+  --color-terracotta-soft: #f6dccf;
+  --color-sage: #6f8a62;
+  --color-sage-soft: #dfe7d6;
+  --color-butter: #f4d98a;
+  --color-danger: #b3321f;
+  --font-display: 'Fraunces Variable', Georgia, serif;
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+  --font-hand: 'Caveat', cursive;
+  --shadow-card: 0 1px 0 #e3d6bd, 0 8px 20px -12px rgba(59, 42, 32, 0.35);
+  --radius-card: 1.25rem;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-paper);
+  background-image: radial-gradient(circle at 20% 0%, rgba(244, 217, 138, 0.25), transparent 40%),
+    repeating-linear-gradient(to bottom, transparent 0, transparent 31px, rgba(227, 214, 189, 0.45) 32px);
+  background-attachment: fixed;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-butter);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
