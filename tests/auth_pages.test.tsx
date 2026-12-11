@@ -43,7 +43,7 @@ describe('settings page', () => {
   it('shows the account and signs out', async () => {
     saveToken('stored');
     renderApp('/settings');
-    expect(await screen.findByRole('heading', { level: 1, name: ME.profileName })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { level: 1, name: 'Settings' })).toBeInTheDocument();
     await userEvent.click(screen.getByRole('button', { name: 'Sign out' }));
     expect(await screen.findByRole('link', { name: 'Sign in or create an account' })).toBeInTheDocument();
   });

@@ -2,6 +2,8 @@ import type { RouteObject } from 'react-router';
 import { AppShell } from '../components/layout/app_shell';
 import { HomePage } from '../pages/home/home_page';
 import { NotFoundPage } from '../pages/not_found/not_found_page';
+import { FollowListPage } from '../pages/follow_list/follow_list_page';
+import { ProfilePage } from '../pages/profile/profile_page';
 import { RecipeDetailPage } from '../pages/recipe_detail/recipe_detail_page';
 import { RecipeImportPage } from '../pages/recipe_import/recipe_import_page';
 import { RecipeEditorPage } from '../pages/recipe_editor/recipe_editor_page';
@@ -18,6 +20,8 @@ export const APP_ROUTES: RouteObject[] = [
       { path: 'recipes/import', element: <RecipeImportPage /> },
       { path: 'recipes/:id', element: <RecipeDetailPage /> },
       { path: 'recipes/:id/edit', element: <RecipeEditorPage /> },
+      { path: 'u/:username', element: <ProfilePage /> },
+      { path: 'u/:username/:kind', element: <FollowListPage /> },
       { path: 'sign-in', element: <SignInPage /> },
       { path: 'register', element: <RegisterPage /> },
       { path: 'settings', element: <SettingsPage /> },
