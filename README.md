@@ -42,9 +42,12 @@ Frontend of Soakaly, a recipe notebook where an AI writes the recipe from a link
 
 ```
 src/app/                Router setup and route table
-src/api/                HTTP client, API errors and the stored session token
+src/api/                HTTP client, API errors, API types and the stored session token
+src/features/auth/      Auth context, Google and Apple sign in, username rules
+src/hooks/              Shared hooks
 src/components/layout/  App shell with the top bar (desktop) and the tab bar (mobile)
 src/components/icons/   Inline SVG icons
+src/components/ui/      Buttons and form fields
 src/config/             Environment values
 src/pages/              One folder per page, with its styles
 src/styles/             Global theme: colors, fonts, paper background
@@ -54,3 +57,4 @@ tests/                  Unit tests
 ## Features
 
 - App foundation: responsive shell with a bottom tab bar on phones and a top bar on desktop, notebook theme, typed API client with error handling and bearer token support.
+- Authentication: sign in with Google or Apple (identity scripts load on demand), registration with a unique username checked live while typing, private name and birth date, session kept in the browser and cleared when the API answers `401`. Using the app without an account is possible; recipes then stay on the device.
