@@ -23,7 +23,7 @@ describe('sign in page', () => {
   it('sends signed in users home', async () => {
     saveToken('stored');
     renderApp('/sign-in');
-    expect(await screen.findByRole('heading', { level: 1, name: /Every recipe you love/ })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { level: 1, name: 'My recipes' })).toBeInTheDocument();
   });
 });
 
