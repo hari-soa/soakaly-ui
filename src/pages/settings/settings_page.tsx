@@ -1,7 +1,8 @@
 import { Link } from 'react-router';
 import { Button, buttonClassName } from '../../components/ui/button';
 import { useAuth } from '../../features/auth/auth_context';
-import { ACTIONS, CARD, DETAILS, DETAIL_LABEL, DETAIL_ROW, DETAIL_VALUE, HAND, HEADER, PAGE, TEXT, TITLE } from './settings_page_styles';
+import { ProfileSettings } from '../../features/profiles/profile_settings';
+import { ACTIONS, CARD, HAND, HEADER, PAGE, TEXT, TITLE } from './settings_page_styles';
 
 export const SettingsPage = () => {
   const { status, user, signOut } = useAuth();
@@ -31,28 +32,19 @@ export const SettingsPage = () => {
 
   return (
     <div className={PAGE}>
-      <div className={CARD}>
-        <div className={HEADER}>
-          <p className={HAND}>signed in</p>
-          <h1 className={TITLE}>{user.profileName}</h1>
-          <p className={TEXT}>@{user.username}</p>
-        </div>
-        <dl className={DETAILS}>
-          <div className={DETAIL_ROW}>
-            <dt className={DETAIL_LABEL}>First name</dt>
-            <dd className={DETAIL_VALUE}>{user.firstName}</dd>
-          </div>
-          <div className={DETAIL_ROW}>
-            <dt className={DETAIL_LABEL}>Last name</dt>
-            <dd className={DETAIL_VALUE}>{user.lastName}</dd>
-          </div>
-        </dl>
+      <div className={HEADER}>
+        <p className={HAND}>signed in as @{user.username}</p>
+        <h1 className={TITLE}>Settings</h1>
         <div className={ACTIONS}>
-          <Button variant="secondary" onClick={signOut}>
+          <Link to={`/u/${user.username}`} className={buttonClassName('secondary', true)}>
+            View my profile
+          </Link>
+          <Button variant="ghost" small onClick={signOut}>
             Sign out
           </Button>
         </div>
       </div>
+      <ProfileSettings key={user.id} user={user} />
     </div>
   );
 };
