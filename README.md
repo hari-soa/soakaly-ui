@@ -48,6 +48,8 @@ src/hooks/              Shared hooks
 src/components/layout/  App shell with the top bar (desktop) and the tab bar (mobile)
 src/components/icons/   Inline SVG icons
 src/components/ui/      Buttons and form fields
+src/components/recipes/ Recipe card, poster, category chips and recipe form
+src/features/recipes/   Recipe stores (device and API), form state, image tools, library hook
 src/config/             Environment values
 src/pages/              One folder per page, with its styles
 src/styles/             Global theme: colors, fonts, paper background
@@ -58,3 +60,4 @@ tests/                  Unit tests
 
 - App foundation: responsive shell with a bottom tab bar on phones and a top bar on desktop, notebook theme, typed API client with error handling and bearer token support.
 - Authentication: sign in with Google or Apple (identity scripts load on demand), registration with a unique username checked live while typing, private name and birth date, session kept in the browser and cleared when the API answers `401`. Using the app without an account is possible; recipes then stay on the device.
+- Recipe library: recipes are shown as portrait posters, filtered by category and by a text search on titles and ingredients, with paging. Each recipe has a picture, servings, preparation time, ingredients and steps, and can be created, edited and deleted. Without an account recipes live in the browser (pictures are resized first); with an account they use the API. After signing in, recipes saved on the device can be moved to the account in one click. Public recipes can be copied into your own notebook.
