@@ -3,6 +3,7 @@ import { AppShell } from '../components/layout/app_shell';
 import { HomePage } from '../pages/home/home_page';
 import { NotFoundPage } from '../pages/not_found/not_found_page';
 import { RecipeDetailPage } from '../pages/recipe_detail/recipe_detail_page';
+import { RecipeImportPage } from '../pages/recipe_import/recipe_import_page';
 import { RecipeEditorPage } from '../pages/recipe_editor/recipe_editor_page';
 import { RegisterPage } from '../pages/register/register_page';
 import { SettingsPage } from '../pages/settings/settings_page';
@@ -14,6 +15,7 @@ export const APP_ROUTES: RouteObject[] = [
     children: [
       { index: true, element: <HomePage /> },
       { path: 'recipes/new', element: <RecipeEditorPage /> },
+      { path: 'recipes/import', element: <RecipeImportPage /> },
       { path: 'recipes/:id', element: <RecipeDetailPage /> },
       { path: 'recipes/:id/edit', element: <RecipeEditorPage /> },
       { path: 'sign-in', element: <SignInPage /> },
