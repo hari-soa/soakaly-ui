@@ -3,7 +3,10 @@ import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router';
 import { App } from './app/app';
 import { AuthProvider } from './features/auth/auth_context';
+import { registerServiceWorker } from './features/install/register_service_worker';
 import './styles/global.css';
+
+registerServiceWorker();
 
 const root = document.getElementById('root');
 

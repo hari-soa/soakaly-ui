@@ -33,6 +33,10 @@ Frontend of Soakaly, a recipe notebook where an AI writes the recipe from a link
 | `VITE_GOOGLE_CLIENT_ID` | Google client id used for sign in. Optional: when empty the sign in page shows a note |
 | `VITE_APPLE_CLIENT_ID`, `VITE_APPLE_REDIRECT_URI` | Apple service id and redirect url used for sign in. Both are optional and both are needed to show the Apple button: when either is missing the page shows a note and the build and deployment are not affected |
 
+## Installing the app
+
+Open the site in Chrome, Edge or Safari and use the Install button of the top bar, or the install entry of the browser menu (Add to Home Screen on iPhone and iPad). The service worker is registered only in production builds, so the install option appears on the deployed site or on `npm run build && npm run preview`, not in `npm run dev`. After changing the files that must stay available offline, raise the cache name in `public/service_worker.js`.
+
 ## Conventions
 
 - Files use snake_case. Each page and component has its own `*_styles.ts` file that holds its class names as `UPPER_SNAKE_CASE` constants.
@@ -74,4 +78,5 @@ soakaly-ui/
 - AI recipe import: write a recipe from a web link, a YouTube link, a pasted text, a photo, a text file or a video. The AI answers with a draft that opens in the editor to be checked before saving. Big photos are shrunk before upload and files are limited to 30 MB. It works without an account.
 - Profiles and follows: Instagram style profile with avatar (white silhouette by default), recipe, follower and following counts, recipe grid, follow and unfollow, and follower and following lists. The settings page edits the public profile (username checked live, profile name, photo) and the private details (first name, last name, birth date), and can delete the account.
 - Search: find public recipes by title or ingredient (with category filters) and cooks by username or name, with paging and a shareable url.
+- Web install: the app is installable from the browser (web manifest with icons and shortcuts, service worker that keeps the app shell, scripts, styles and fonts so it opens offline). An Install button appears in the top bar when the browser allows it; on iPhone and iPad it explains Share, then Add to Home Screen. Recipes and account calls always go to the network and are never cached by the service worker.
 - Sharing: from a recipe, share with one or several cooks by username (and stop sharing), or create an external link that anyone can open without an account and turn it off at any time. Recipes that others shared appear in the Shared tab, and the link opens on its own read only page.
