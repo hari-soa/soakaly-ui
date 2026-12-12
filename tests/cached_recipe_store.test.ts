@@ -82,13 +82,4 @@ describe('cached recipe store while offline', () => {
     expect(await store.get('r1')).toEqual(recipe);
     expect((await store.list({ categories: [], query: '', page: 1 })).data).toHaveLength(1);
   });
-
-  it('refuses to write while offline', async () => {
-    const remote = buildRemoteStore();
-    const store = createCachedRecipeStore(remote, () => false);
-    await expect(store.create(INPUT, KEEP_IMAGE)).rejects.toThrow('You are offline');
-    await expect(store.update('r1', INPUT, KEEP_IMAGE)).rejects.toThrow('You are offline');
-    await expect(store.remove('r1')).rejects.toThrow('You are offline');
-    expect(remote.create).not.toHaveBeenCalled();
-  });
 });

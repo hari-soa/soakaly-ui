@@ -4,6 +4,8 @@ import type { Recipe } from '../recipes/recipe_types';
 export const RECIPES_KEY = 'soakaly.offline.recipes';
 export const ME_KEY = 'soakaly.offline.me';
 export const RESPONSES_KEY = 'soakaly.offline.responses';
+export const QUEUE_KEY = 'soakaly.offline.queue';
+export const ALIASES_KEY = 'soakaly.offline.aliases';
 export const IMAGE_CACHE_NAME = 'soakaly-images-v1';
 
 const readJson = <T>(key: string, fallback: T): T => {
@@ -48,9 +50,17 @@ export const writeCachedResponse = (key: string, value: unknown): void => {
   writeJson(RESPONSES_KEY, { ...readJson<Record<string, unknown>>(RESPONSES_KEY, {}), [key]: value });
 };
 
+export const readAliases = (): Record<string, string> => readJson<Record<string, string>>(ALIASES_KEY, {});
+
+export const writeAlias = (temporaryId: string, realId: string): void => writeJson(ALIASES_KEY, { ...readAliases(), [temporaryId]: realId });
+
+export const readStoredQueue = (): unknown => readJson<unknown>(QUEUE_KEY, []);
+
+export const writeStoredQueue = (queue: unknown): void => window.localStorage.setItem(QUEUE_KEY, JSON.stringify(queue));
+
 export const clearOfflineData = (): void => {
   try {
-    [RECIPES_KEY, ME_KEY, RESPONSES_KEY].forEach((key) => window.localStorage.removeItem(key));
+    [RECIPES_KEY, ME_KEY, RESPONSES_KEY, QUEUE_KEY, ALIASES_KEY].forEach((key) => window.localStorage.removeItem(key));
   } catch {
     return;
   }
