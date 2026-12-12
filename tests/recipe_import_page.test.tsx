@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router';
 import { describe, expect, it, vi } from 'vitest';
@@ -31,6 +31,10 @@ const renderPage = (api: AiApi) =>
     </MemoryRouter>,
   );
 
+const chooseLanguage = async (name: 'English' | 'Français' = 'English') => {
+  await userEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name }));
+};
+
 describe('recipe import page', () => {
   it('writes a recipe from a link and hands the draft to the editor', async () => {
     const api = buildApi();
@@ -39,8 +43,10 @@ describe('recipe import page', () => {
     expect(submit).toBeDisabled();
     await userEvent.type(screen.getByLabelText(/Link to a web page/), 'https://example.test/crepes');
     await userEvent.click(submit);
+    expect(api.draftFromUrl).not.toHaveBeenCalled();
+    await chooseLanguage();
     expect(await screen.findByText('Landed with Crepes')).toBeInTheDocument();
-    expect(api.draftFromUrl).toHaveBeenCalledWith('https://example.test/crepes', expect.any(AbortSignal));
+    expect(api.draftFromUrl).toHaveBeenCalledWith('https://example.test/crepes', 'en', expect.any(AbortSignal));
   });
 
   it('needs a long enough text', async () => {
@@ -51,8 +57,9 @@ describe('recipe import page', () => {
     expect(screen.getByRole('button', { name: 'Write the recipe' })).toBeDisabled();
     await userEvent.type(screen.getByLabelText('Recipe text'), ' but now it is long enough to be a recipe');
     await userEvent.click(screen.getByRole('button', { name: 'Write the recipe' }));
+    await chooseLanguage('Français');
     expect(await screen.findByText('Landed with Crepes')).toBeInTheDocument();
-    expect(api.draftFromText).toHaveBeenCalled();
+    expect(api.draftFromText).toHaveBeenCalledWith(expect.stringContaining('now it is long enough'), 'fr', expect.any(AbortSignal));
   });
 
   it('sends a chosen file', async () => {
@@ -63,8 +70,9 @@ describe('recipe import page', () => {
     await userEvent.upload(screen.getByLabelText('Choose a file or drop it here', { exact: false }), file);
     expect(screen.getByText('recipe.txt')).toBeInTheDocument();
     await userEvent.click(screen.getByRole('button', { name: 'Write the recipe' }));
+    await chooseLanguage('Français');
     expect(await screen.findByText('Landed with Crepes')).toBeInTheDocument();
-    expect(api.draftFromFile).toHaveBeenCalledWith(file, 'recipe.txt', expect.any(AbortSignal));
+    expect(api.draftFromFile).toHaveBeenCalledWith(file, 'recipe.txt', 'fr', expect.any(AbortSignal));
   });
 
   it('refuses unsupported files without calling the API', async () => {
@@ -83,8 +91,10 @@ describe('recipe import page', () => {
     renderPage(buildApi({ draftFromUrl }));
     await userEvent.type(screen.getByLabelText(/Link to a web page/), 'https://example.test/none');
     await userEvent.click(screen.getByRole('button', { name: 'Write the recipe' }));
+    await chooseLanguage();
     expect(await screen.findByRole('alert')).toHaveTextContent('No recipe was found in this source');
     await userEvent.click(screen.getByRole('button', { name: 'Write the recipe' }));
+    await chooseLanguage();
     await waitFor(() => expect(screen.getByText('Landed with Crepes')).toBeInTheDocument());
   });
 
@@ -94,9 +104,28 @@ describe('recipe import page', () => {
     renderPage(buildApi({ draftFromUrl }));
     await userEvent.type(screen.getByLabelText(/Link to a web page/), 'https://example.test/slow');
     await userEvent.click(screen.getByRole('button', { name: 'Write the recipe' }));
+    await chooseLanguage();
     expect(await screen.findByRole('status')).toHaveTextContent('Reading the source');
     expect(screen.getByRole('button', { name: 'Write the recipe' })).toBeDisabled();
     finish(DRAFT);
     expect(await screen.findByText('Landed with Crepes')).toBeInTheDocument();
+  });
+
+  it('asks for the language in a dialog before the AI starts, and can be cancelled', async () => {
+    const api = buildApi();
+    renderPage(api);
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    await userEvent.type(screen.getByLabelText(/Link to a web page/), 'https://example.test/crepes');
+    await userEvent.click(screen.getByRole('button', { name: 'Write the recipe' }));
+    const dialog = screen.getByRole('dialog');
+    expect(within(dialog).getByRole('button', { name: 'English' })).toBeInTheDocument();
+    expect(within(dialog).getByRole('button', { name: 'Français' })).toBeInTheDocument();
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Cancel' }));
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(api.draftFromUrl).not.toHaveBeenCalled();
+    await userEvent.click(screen.getByRole('button', { name: 'Write the recipe' }));
+    await userEvent.keyboard('{Escape}');
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(api.draftFromUrl).not.toHaveBeenCalled();
   });
 });
