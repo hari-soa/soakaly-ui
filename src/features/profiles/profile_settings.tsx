@@ -6,6 +6,7 @@ import { Avatar } from '../../components/profiles/avatar';
 import { Button } from '../../components/ui/button';
 import { Field } from '../../components/ui/field';
 import { useDebouncedValue } from '../../hooks/use_debounced_value';
+import { useOnlineStatus } from '../offline/online_status';
 import { useAuth } from '../auth/auth_context';
 import { describeUsernameProblem, isValidUsername, normalizeUsername } from '../auth/username_rules';
 import { resizeImage } from '../recipes/image_tools';
@@ -21,6 +22,7 @@ import {
   HINT,
   PRIVATE_NOTE,
   SECTION,
+  OFFLINE_NOTICE,
   SECTION_TITLE,
   SUCCESS,
   TWO_COLUMNS,
@@ -38,6 +40,7 @@ export interface ProfileSettingsProps {
 }
 
 export const ProfileSettings = ({ user, api = defaultProfileApi }: ProfileSettingsProps) => {
+  const online = useOnlineStatus();
   const { updateUser, signOut, checkUsername } = useAuth();
   const avatarInputId = useId();
   const [username, setUsername] = useState(user.username);
@@ -147,7 +150,12 @@ export const ProfileSettings = ({ user, api = defaultProfileApi }: ProfileSettin
   const usernameError = usernameProblem ?? (availability === 'taken' ? 'This username is already taken' : null);
 
   return (
-    <div className="space-y-6">
+    <fieldset disabled={!online} className="min-w-0 space-y-6">
+      {online ? null : (
+        <p role="status" className={OFFLINE_NOTICE}>
+          Editing your profile needs an internet connection.
+        </p>
+      )}
       <section className={SECTION} aria-label="Profile photo">
         <h2 className={SECTION_TITLE}>Profile photo</h2>
         <div className={AVATAR_ROW}>
@@ -222,6 +230,6 @@ export const ProfileSettings = ({ user, api = defaultProfileApi }: ProfileSettin
           </Button>
         )}
       </section>
-    </div>
+    </fieldset>
   );
 };
