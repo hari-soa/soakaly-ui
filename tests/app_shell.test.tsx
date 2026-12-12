@@ -13,6 +13,13 @@ describe('app shell', () => {
     screen.getAllByRole('link', { name: 'New recipe' }).forEach((link) => expect(link).toHaveAttribute('href', '/recipes/new'));
   });
 
+  it('shows the Soakaly logo in the top bar', () => {
+    const { container } = renderAt('/');
+    const logo = container.querySelector('header img');
+    expect(logo).toHaveAttribute('src', '/icons/logo.png');
+    expect(screen.getByRole('link', { name: 'Soakaly home' })).toBeInTheDocument();
+  });
+
   it('links every tab to its route', () => {
     renderAt('/');
     const tabs = screen.getByRole('navigation', { name: 'Main tabs' });

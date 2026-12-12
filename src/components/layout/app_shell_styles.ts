@@ -6,7 +6,7 @@ export const TOP_BAR_INNER = 'mx-auto flex max-w-5xl items-center justify-betwee
 
 export const BRAND = 'flex items-center gap-2 font-display text-2xl font-semibold text-ink';
 
-export const BRAND_MARK = 'grid size-9 place-items-center rounded-xl bg-terracotta text-paper';
+export const BRAND_LOGO = 'size-11 object-contain';
 
 export const BRAND_HAND = 'font-hand text-xl font-bold text-terracotta';
 
