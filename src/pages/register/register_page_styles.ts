@@ -1,4 +1,4 @@
-export const PAGE = 'mx-auto max-w-md py-4';
+export const PAGE = 'py-4';
 
 export const CARD = 'space-y-5 rounded-[var(--radius-card)] border border-line bg-card p-7 shadow-card';
 
