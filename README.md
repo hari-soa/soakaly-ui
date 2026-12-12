@@ -30,8 +30,8 @@ Frontend of Soakaly, a recipe notebook where an AI writes the recipe from a link
 | Variable | Description |
 | --- | --- |
 | `VITE_API_URL` | Address of the API, `http://localhost:3000` by default |
-| `VITE_GOOGLE_CLIENT_ID` | Google client id used for sign in |
-| `VITE_APPLE_CLIENT_ID`, `VITE_APPLE_REDIRECT_URI` | Apple service id and redirect url used for sign in |
+| `VITE_GOOGLE_CLIENT_ID` | Google client id used for sign in. Optional: when empty the sign in page shows a note |
+| `VITE_APPLE_CLIENT_ID`, `VITE_APPLE_REDIRECT_URI` | Apple service id and redirect url used for sign in. Both are optional and both are needed to show the Apple button: when either is missing the page shows a note and the build and deployment are not affected |
 
 ## Conventions
 
