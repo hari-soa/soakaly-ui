@@ -1,4 +1,4 @@
-export const SHELL = 'min-h-dvh pb-28 md:pb-12';
+export const SHELL = 'min-h-dvh pb-28 md:pb-0';
 
 export const TOP_BAR = 'sticky top-0 z-30 border-b border-line bg-paper/90 backdrop-blur';
 
