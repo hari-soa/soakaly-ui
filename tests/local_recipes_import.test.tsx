@@ -51,7 +51,7 @@ describe('LocalRecipesImport', () => {
     await waitFor(() => expect(onDone).toHaveBeenCalled());
     expect(create).toHaveBeenCalledTimes(2);
     const [input, image] = create.mock.calls[0] as [Record<string, unknown>, { kind: string }];
-    expect(input).toEqual({ title: 'Recipe local_1', category: 'meal', servings: null, prepTimeMinutes: null, ingredients: [{ name: 'Leek', quantity: null }], steps: ['Boil.'], sourceUrl: null, visibility: 'private' });
+    expect(input).toEqual({ title: 'Recipe local_1', category: 'meal', servings: null, prepTimeMinutes: null, ingredients: [{ name: 'Leek', quantity: null }], steps: ['Boil.'], sourceUrl: null, notes: null, visibility: 'private' });
     expect(image).toEqual({ kind: 'keep' });
     expect((create.mock.calls[1] as [unknown, { kind: string; file: Blob }])[1].kind).toBe('replace');
     expect(readLocalRecipes()).toEqual([]);
