@@ -69,6 +69,26 @@ describe('recipe editor and detail as a guest', () => {
     expect(screen.queryByLabelText('Make this recipe public')).not.toBeInTheDocument();
   });
 
+  it('saves optional notes and shows them on the recipe', async () => {
+    renderApp('/recipes/new');
+    await userEvent.type(screen.getByLabelText('Title'), 'Pancakes');
+    await userEvent.type(screen.getByLabelText('Name of ingredient 1'), 'Flour');
+    await userEvent.type(screen.getByLabelText('Step 1'), 'Whisk everything.');
+    await userEvent.type(screen.getByLabelText('Notes'), 'Rest the batter for an hour.');
+    await userEvent.click(screen.getByRole('button', { name: 'Save recipe' }));
+
+    expect(await screen.findByRole('heading', { level: 1, name: 'Pancakes' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: 'Notes' })).toBeInTheDocument();
+    expect(screen.getByText('Rest the batter for an hour.')).toBeInTheDocument();
+  });
+
+  it('shows no notes block for a recipe without notes', async () => {
+    const recipe = await seed('Apple tart');
+    renderApp(`/recipes/${recipe.id}`);
+    expect(await screen.findByRole('heading', { level: 1, name: 'Apple tart' })).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { level: 2, name: 'Notes' })).not.toBeInTheDocument();
+  });
+
   it('shows what is missing before saving', async () => {
     renderApp('/recipes/new');
     await userEvent.click(screen.getByRole('button', { name: 'Save recipe' }));
@@ -83,7 +103,7 @@ describe('recipe editor and detail as a guest', () => {
     const { App } = await import('../src/app/app');
     const { AuthProvider } = await import('../src/features/auth/auth_context');
     const { buildAuthApi } = await import('./test_utils');
-    const draft = { title: 'Crepes', category: 'pastry', servings: 4, prepTimeMinutes: 20, ingredients: [{ name: 'Eggs', quantity: '3' }], steps: ['Mix.'], sourceUrl: 'https://example.test/crepes' };
+    const draft = { title: 'Crepes', category: 'pastry', servings: 4, prepTimeMinutes: 20, ingredients: [{ name: 'Eggs', quantity: '3' }], steps: ['Mix.'], sourceUrl: 'https://example.test/crepes', notes: 'Rest the batter.' };
     render(
       <MemoryRouter initialEntries={[{ pathname: '/recipes/new', state: { draft } }]}>
         <AuthProvider api={buildAuthApi()}>
@@ -94,6 +114,7 @@ describe('recipe editor and detail as a guest', () => {
     expect(await screen.findByRole('heading', { level: 1, name: 'Review the recipe' })).toBeInTheDocument();
     expect(screen.getByLabelText('Title')).toHaveValue('Crepes');
     expect(screen.getByLabelText('Name of ingredient 1')).toHaveValue('Eggs');
+    expect(screen.getByLabelText('Notes')).toHaveValue('Rest the batter.');
   });
 
   it('shows details, edits and deletes', async () => {
