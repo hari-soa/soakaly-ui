@@ -1,4 +1,4 @@
-export const PAGE = 'mx-auto max-w-4xl space-y-8';
+export const PAGE = 'space-y-8';
 
 export const HEADER = 'flex flex-col items-center gap-5 text-center md:flex-row md:items-center md:gap-10 md:text-left';
 
