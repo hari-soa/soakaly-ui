@@ -52,6 +52,8 @@ src/components/recipes/ Recipe card, poster, category chips and recipe form
 src/features/ai/        AI draft API client and import file rules
 src/features/profiles/  Profile API client and the account settings form
 src/components/profiles/ Avatar, follow button and user rows
+src/features/search/    Search API client and the paged search hook
+src/features/sharing/   Sharing API client and the share sheet
 src/features/recipes/   Recipe stores (device and API), form state, image tools, library hook
 src/config/             Environment values
 src/pages/              One folder per page, with its styles
@@ -66,3 +68,5 @@ tests/                  Unit tests
 - Recipe library: recipes are shown as portrait posters, filtered by category and by a text search on titles and ingredients, with paging. Each recipe has a picture, servings, preparation time, ingredients and steps, and can be created, edited and deleted. Without an account recipes live in the browser (pictures are resized first); with an account they use the API. After signing in, recipes saved on the device can be moved to the account in one click. Public recipes can be copied into your own notebook.
 - AI recipe import: write a recipe from a web link, a YouTube link, a pasted text, a photo, a text file or a video. The AI answers with a draft that opens in the editor to be checked before saving. Big photos are shrunk before upload and files are limited to 30 MB. It works without an account.
 - Profiles and follows: Instagram style profile with avatar (white silhouette by default), recipe, follower and following counts, recipe grid, follow and unfollow, and follower and following lists. The settings page edits the public profile (username checked live, profile name, photo) and the private details (first name, last name, birth date), and can delete the account.
+- Search: find public recipes by title or ingredient (with category filters) and cooks by username or name, with paging and a shareable url.
+- Sharing: from a recipe, share with one or several cooks by username (and stop sharing), or create an external link that anyone can open without an account and turn it off at any time. Recipes that others shared appear in the Shared tab, and the link opens on its own read only page.
