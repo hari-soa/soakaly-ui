@@ -19,3 +19,5 @@ export const DETAIL_VALUE = 'font-semibold text-ink';
 export const ACTIONS = 'flex flex-wrap gap-3';
 
 export const HEADER = 'space-y-2';
+
+export const WARNING = 'mt-3 space-y-3 rounded-xl bg-danger/10 px-4 py-3 text-sm font-medium text-danger';
