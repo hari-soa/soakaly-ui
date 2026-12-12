@@ -1,5 +1,3 @@
-export const PAGE = 'mx-auto max-w-4xl space-y-8';
-
 export const HERO = 'grid gap-6 md:grid-cols-[18rem_1fr] md:items-start md:gap-10';
 
 export const HERO_POSTER = 'aspect-[4/5] w-full rounded-[var(--radius-card)] border border-line shadow-card';
@@ -43,9 +41,3 @@ export const STEP = 'grid grid-cols-[auto_1fr] gap-4';
 export const STEP_NUMBER = 'grid size-9 place-items-center rounded-full bg-butter font-display text-lg font-semibold';
 
 export const STEP_TEXT = 'pt-1 leading-relaxed';
-
-export const CONFIRM = 'flex flex-wrap items-center gap-3 rounded-xl bg-danger/10 p-4 text-sm';
-
-export const CONFIRM_TEXT = 'font-medium text-danger';
-
-export const ERROR = 'rounded-xl bg-danger/10 px-4 py-3 text-sm font-medium text-danger';
