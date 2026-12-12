@@ -35,8 +35,21 @@ describe('recipe form state', () => {
       ],
       steps: ['Slice.', 'Bake.'],
       sourceUrl: null,
+      notes: null,
       visibility: 'private',
     });
+  });
+
+  it('trims the notes and keeps them empty when blank', () => {
+    expect(toRecipeInput({ ...filled(), notes: '  Better the next day.  ' }).notes).toBe('Better the next day.');
+    expect(toRecipeInput({ ...filled(), notes: '   ' }).notes).toBeNull();
+  });
+
+  it('fills the notes of a form from a recipe, also from one saved before the notes existed', () => {
+    const content = { title: 'Tart', category: 'pastry', servings: null, prepTimeMinutes: null, ingredients: [{ name: 'Apples', quantity: null }], steps: ['Bake.'], sourceUrl: null };
+    expect(formFromContent({ ...content, notes: 'Serve warm.' }).notes).toBe('Serve warm.');
+    expect(formFromContent(content).notes).toBe('');
+    expect(formFromContent({ ...content, notes: null }).notes).toBe('');
   });
 
   it('keeps empty numbers as null', () => {
