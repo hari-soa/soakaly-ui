@@ -3,7 +3,7 @@ import { PlusIcon } from '../icons/icons';
 import {
   BRAND,
   BRAND_HAND,
-  BRAND_MARK,
+  BRAND_LOGO,
   DESKTOP_LINK,
   DESKTOP_LINK_ACTIVE,
   DESKTOP_NAV,
@@ -32,9 +32,7 @@ export const AppShell = () => {
       <header className={TOP_BAR}>
         <div className={TOP_BAR_INNER}>
           <NavLink to="/" className={BRAND} aria-label="Soakaly home">
-            <span className={BRAND_MARK}>
-              <PlusIcon className="size-5 rotate-45" />
-            </span>
+            <img src="/icons/logo.png" alt="" className={BRAND_LOGO} />
             <span>Soakaly</span>
             <span className={BRAND_HAND}>recipes</span>
           </NavLink>
