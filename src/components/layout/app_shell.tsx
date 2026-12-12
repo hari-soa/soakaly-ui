@@ -1,4 +1,5 @@
 import { NavLink, Outlet } from 'react-router';
+import { InstallButton } from '../../features/install/install_button';
 import { PlusIcon } from '../icons/icons';
 import {
   BRAND,
@@ -44,6 +45,7 @@ export const AppShell = () => {
               </NavLink>
             ))}
           </nav>
+          <InstallButton />
           <NavLink to={NEW_RECIPE_PATH} className={NEW_BUTTON_DESKTOP}>
             <PlusIcon className="size-5" />
             New recipe
