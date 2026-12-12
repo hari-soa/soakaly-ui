@@ -10,11 +10,18 @@ export interface RequestOptions {
   signal?: AbortSignal;
 }
 
+export interface ResponseCache {
+  shouldCache: (path: string) => boolean;
+  read: (key: string) => unknown;
+  write: (key: string, value: unknown) => void;
+}
+
 export interface HttpClientSettings {
   baseUrl: string;
   getToken: () => string | null;
   onUnauthorized?: () => void;
   fetchImpl?: typeof fetch;
+  cache?: ResponseCache;
 }
 
 export interface HttpClient {
@@ -46,7 +53,7 @@ const readErrorBody = async (response: Response): Promise<ApiError> => {
   );
 };
 
-export const createHttpClient = ({ baseUrl, getToken, onUnauthorized, fetchImpl }: HttpClientSettings): HttpClient => {
+export const createHttpClient = ({ baseUrl, getToken, onUnauthorized, fetchImpl, cache }: HttpClientSettings): HttpClient => {
   const send = async <T>(method: string, path: string, options: RequestOptions = {}): Promise<T> => {
     const token = options.token === undefined ? getToken() : options.token;
     const headers: Record<string, string> = { accept: 'application/json' };
@@ -63,9 +70,11 @@ export const createHttpClient = ({ baseUrl, getToken, onUnauthorized, fetchImpl 
     }
 
     const execute = fetchImpl ?? fetch;
+    const cacheKey = `${path}${buildQueryString(options.query)}`;
+    const cacheable = method === 'GET' && cache?.shouldCache(path) === true;
     let response: Response;
     try {
-      response = await execute(`${baseUrl}${path}${buildQueryString(options.query)}`, {
+      response = await execute(`${baseUrl}${cacheKey}`, {
         method,
         headers,
         ...(body === undefined ? {} : { body }),
@@ -74,6 +83,10 @@ export const createHttpClient = ({ baseUrl, getToken, onUnauthorized, fetchImpl 
     } catch (error) {
       if (error instanceof DOMException && error.name === 'AbortError') {
         throw error;
+      }
+      const remembered = cacheable ? cache?.read(cacheKey) : undefined;
+      if (remembered !== undefined) {
+        return remembered as T;
       }
       throw new ApiError(0, 'NETWORK', 'The server could not be reached');
     }
@@ -89,7 +102,11 @@ export const createHttpClient = ({ baseUrl, getToken, onUnauthorized, fetchImpl 
     if (response.status === 204) {
       return undefined as T;
     }
-    return (await response.json()) as T;
+    const payload = (await response.json()) as T;
+    if (cacheable) {
+      cache?.write(cacheKey, payload);
+    }
+    return payload;
   };
 
   return {
