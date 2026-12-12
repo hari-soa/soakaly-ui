@@ -22,6 +22,7 @@ import {
   INPUT,
   LABEL,
   LIST,
+  NOTES_OPTIONAL,
   PICTURE_ACTIONS,
   PICTURE_PREVIEW,
   PICTURE_ROW,
@@ -204,6 +205,22 @@ export const RecipeForm = ({ initial, initialImageUrl, canChooseVisibility, subm
           <PlusIcon className="size-4" />
           Add a step
         </Button>
+      </section>
+
+      <section className={SECTION}>
+        <p className={SECTION_HAND}>good to know</p>
+        <h2 className={SECTION_TITLE}>
+          Notes <span className={NOTES_OPTIONAL}>(optional)</span>
+        </h2>
+        <textarea
+          className={INPUT}
+          rows={3}
+          aria-label="Notes"
+          value={state.notes}
+          maxLength={2000}
+          placeholder="Tips, variations, how to keep it"
+          onChange={(event) => update('notes', event.target.value)}
+        />
       </section>
 
       {canChooseVisibility ? (
