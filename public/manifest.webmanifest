@@ -1,0 +1,22 @@
+{
+  "name": "Soakaly",
+  "short_name": "Soakaly",
+  "description": "Your recipe notebook. Send a link or a file and the AI writes the recipe.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "lang": "en",
+  "background_color": "#f7f1e5",
+  "theme_color": "#f7f1e5",
+  "categories": ["food", "lifestyle"],
+  "icons": [
+    { "src": "/icons/icon_192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon_512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon_maskable_512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "New recipe", "url": "/recipes/new", "icons": [{ "src": "/icons/icon_192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "Import with AI", "url": "/recipes/import", "icons": [{ "src": "/icons/icon_192.png", "sizes": "192x192", "type": "image/png" }] }
+  ]
+}
