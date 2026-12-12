@@ -15,7 +15,7 @@ export const GRID = 'grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-6 lg:grid-cols
 
 export const SKELETON = 'aspect-[4/6] animate-pulse rounded-[var(--radius-card)] bg-paper-deep';
 
-export const EMPTY = 'grid place-items-center gap-3 rounded-[var(--radius-card)] border border-dashed border-line bg-card/60 px-6 py-14 text-center';
+export const EMPTY = 'grid place-items-center gap-3 rounded-[var(--radius-card)] border border-dashed border-line bg-card/60 px-6 py-10 text-center';
 
 export const EMPTY_HAND = 'font-hand text-2xl font-bold text-terracotta';
 
