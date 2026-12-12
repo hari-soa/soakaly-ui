@@ -40,51 +40,30 @@ Frontend of Soakaly, a recipe notebook where an AI writes the recipe from a link
 
 ## Structure
 
-```mermaid
-flowchart TD
-  MAIN["main.tsx<br/>Entry point, router and auth provider"]
-  STYLES["styles/<br/>Global theme: colors, fonts, paper background"]
-  APP["app/<br/>Router setup and route table"]
-  PAGES["pages/<br/>One folder per page, with its styles"]
-
-  subgraph UI["Interface"]
-    direction LR
-    LAYOUT["components/layout<br/>App shell: top bar (desktop), tab bar (mobile)"]
-    RECIPES_UI["components/recipes<br/>Recipe card, poster, category chips, recipe form"]
-    PROFILES_UI["components/profiles<br/>Avatar, follow button, user rows"]
-    UI_KIT["components/ui<br/>Buttons and form fields"]
-    ICONS["components/icons<br/>Inline SVG icons"]
-  end
-
-  subgraph FEATURES["features/"]
-    direction LR
-    AUTH["auth<br/>Auth context, Google and Apple sign in, username rules"]
-    RECIPES["recipes<br/>Recipe stores (device and API), form state, image tools, library hook"]
-    AI["ai<br/>AI draft API client, import file rules"]
-    PROFILES["profiles<br/>Profile API client, account settings form"]
-    SEARCH["search<br/>Search API client, paged search hook"]
-    SHARING["sharing<br/>Sharing API client, share sheet"]
-  end
-
-  HOOKS["hooks/<br/>Shared hooks"]
-  API["api/<br/>HTTP client, errors, types, stored session token"]
-  CONFIG["config/<br/>Environment values"]
-  TESTS["tests/<br/>Unit tests"]
-
-  MAIN --> APP
-  MAIN --> STYLES
-  MAIN --> AUTH
-  APP --> PAGES
-  PAGES --> UI
-  PAGES --> FEATURES
-  PAGES --> HOOKS
-  UI <--> FEATURES
-  FEATURES --> HOOKS
-  FEATURES --> API
-  API --> CONFIG
-  TESTS -. covers .-> PAGES
-  TESTS -. covers .-> FEATURES
-  TESTS -. covers .-> API
+```
+soakaly-ui/
+├── src/
+│   ├── main.tsx                  Entry point
+│   ├── app/                      Router setup and route table
+│   ├── pages/                    One folder per page, with its styles
+│   ├── components/
+│   │   ├── layout/               App shell: top bar (desktop), tab bar (mobile)
+│   │   ├── ui/                   Buttons and form fields
+│   │   ├── icons/                Inline SVG icons
+│   │   ├── recipes/              Recipe card, poster, category chips, recipe form
+│   │   └── profiles/             Avatar, follow button, user rows
+│   ├── features/
+│   │   ├── auth/                 Auth context, Google and Apple sign in, username rules
+│   │   ├── recipes/              Recipe stores (device and API), form state, image tools, library hook
+│   │   ├── ai/                   AI draft API client, import file rules
+│   │   ├── profiles/             Profile API client, account settings form
+│   │   ├── search/               Search API client, paged search hook
+│   │   └── sharing/              Sharing API client, share sheet
+│   ├── hooks/                    Shared hooks
+│   ├── api/                      HTTP client, API errors, API types, stored session token
+│   ├── config/                   Environment values
+│   └── styles/                   Global theme: colors, fonts, paper background
+└── tests/                        Unit tests
 ```
 
 ## Features
