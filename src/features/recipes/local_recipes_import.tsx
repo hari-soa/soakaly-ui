@@ -19,6 +19,7 @@ const toRecipeInput = (recipe: Recipe): RecipeInput => ({
   ingredients: recipe.ingredients,
   steps: recipe.steps,
   sourceUrl: recipe.sourceUrl,
+  notes: recipe.notes ?? null,
   visibility: recipe.visibility,
 });
 
