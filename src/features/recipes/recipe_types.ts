@@ -64,6 +64,7 @@ export interface RecipeFilters {
   categories: string[];
   query: string;
   page: number;
+  limit?: number;
 }
 
 export type ImageChange = { kind: 'keep' } | { kind: 'remove' } | { kind: 'replace'; file: Blob };
