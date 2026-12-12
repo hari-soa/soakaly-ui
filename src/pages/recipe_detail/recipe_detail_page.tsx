@@ -7,6 +7,7 @@ import { Button, buttonClassName } from '../../components/ui/button';
 import { useAuth } from '../../features/auth/auth_context';
 import { isLocalId } from '../../features/recipes/local_recipe_store';
 import type { Recipe } from '../../features/recipes/recipe_types';
+import { isPendingId } from '../../features/offline/pending_ids';
 import { useOnlineStatus } from '../../features/offline/online_status';
 import { useRecipeStoreFor } from '../../features/recipes/use_recipe_store';
 import { ShareSheet } from '../../features/sharing/share_sheet';
@@ -98,7 +99,7 @@ export const RecipeDetailPage = () => {
     </div>
   ) : recipe.isOwner ? (
     <>
-      {isLocalId(recipe.id) ? null : (
+      {isLocalId(recipe.id) || isPendingId(recipe.id) ? null : (
         <Button small onClick={() => setSharing(true)} disabled={!online} title={online ? undefined : 'Sharing needs an internet connection'}>
           Share
         </Button>
