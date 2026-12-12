@@ -2,6 +2,8 @@ import { Link } from 'react-router';
 import { RecipeCard } from '../../components/recipes/recipe_card';
 import { Button, buttonClassName } from '../../components/ui/button';
 import { useAuth } from '../../features/auth/auth_context';
+import { OnlineOnly } from '../../features/offline/online_only';
+import { useOnlineStatus } from '../../features/offline/online_status';
 import { defaultSharingApi } from '../../features/sharing/sharing_api';
 import type { SharingApi } from '../../features/sharing/sharing_api';
 import { useSearch } from '../../features/search/use_search';
@@ -13,11 +15,24 @@ export interface SharedPageProps {
 
 export const SharedPage = ({ api = defaultSharingApi }: SharedPageProps) => {
   const { status } = useAuth();
+  const online = useOnlineStatus();
   const signedIn = status === 'signed_in';
   const shared = useSearch(signedIn, 'shared', (page) => api.listSharedWithMe(page));
 
   if (status === 'loading') {
     return <p className={TEXT}>Loading...</p>;
+  }
+
+  if (!online) {
+    return (
+      <div className={PAGE}>
+        <div className={HEADER}>
+          <p className={HAND}>from other cooks</p>
+          <h1 className={TITLE}>Shared with me</h1>
+        </div>
+        <OnlineOnly what="Shared recipes">{null}</OnlineOnly>
+      </div>
+    );
   }
 
   return (
