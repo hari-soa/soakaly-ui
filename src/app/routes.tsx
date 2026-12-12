@@ -8,7 +8,10 @@ import { RecipeDetailPage } from '../pages/recipe_detail/recipe_detail_page';
 import { RecipeImportPage } from '../pages/recipe_import/recipe_import_page';
 import { RecipeEditorPage } from '../pages/recipe_editor/recipe_editor_page';
 import { RegisterPage } from '../pages/register/register_page';
+import { SearchPage } from '../pages/search/search_page';
 import { SettingsPage } from '../pages/settings/settings_page';
+import { SharedPage } from '../pages/shared/shared_page';
+import { SharedRecipePage } from '../pages/shared_recipe/shared_recipe_page';
 import { SignInPage } from '../pages/sign_in/sign_in_page';
 
 export const APP_ROUTES: RouteObject[] = [
@@ -22,6 +25,9 @@ export const APP_ROUTES: RouteObject[] = [
       { path: 'recipes/:id/edit', element: <RecipeEditorPage /> },
       { path: 'u/:username', element: <ProfilePage /> },
       { path: 'u/:username/:kind', element: <FollowListPage /> },
+      { path: 'search', element: <SearchPage /> },
+      { path: 'shared', element: <SharedPage /> },
+      { path: 's/:token', element: <SharedRecipePage /> },
       { path: 'sign-in', element: <SignInPage /> },
       { path: 'register', element: <RegisterPage /> },
       { path: 'settings', element: <SettingsPage /> },
