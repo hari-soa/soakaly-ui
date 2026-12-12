@@ -14,6 +14,8 @@ export const PICTURE_PREVIEW = 'aspect-[4/5] w-40 shrink-0 overflow-hidden round
 
 export const PICTURE_ACTIONS = 'flex flex-wrap gap-2';
 
+export const NOTES_OPTIONAL = 'text-sm font-normal text-ink-soft';
+
 export const FILE_INPUT = 'sr-only';
 
 export const CATEGORY_GRID = 'flex flex-wrap gap-2';

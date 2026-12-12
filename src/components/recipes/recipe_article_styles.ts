@@ -34,6 +34,10 @@ export const INGREDIENT = 'flex items-baseline gap-3 border-b border-dashed bord
 
 export const INGREDIENT_QUANTITY = 'min-w-16 font-semibold text-terracotta';
 
+export const NOTES_CARD = 'rounded-[var(--radius-card)] border border-line bg-butter/40 p-6 shadow-card';
+
+export const NOTES_TEXT = 'whitespace-pre-line leading-relaxed';
+
 export const STEPS = 'space-y-5';
 
 export const STEP = 'grid grid-cols-[auto_1fr] gap-4';

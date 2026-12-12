@@ -10,6 +10,8 @@ import {
   BODY,
   CARD,
   CARD_TITLE,
+  NOTES_CARD,
+  NOTES_TEXT,
   HAND,
   HERO,
   HERO_BODY,
@@ -95,6 +97,13 @@ export const RecipeArticle = ({ recipe, actions, notice }: RecipeArticleProps) =
           </ol>
         </div>
       </section>
+
+      {recipe.notes ? (
+        <section className={NOTES_CARD}>
+          <h2 className={CARD_TITLE}>Notes</h2>
+          <p className={NOTES_TEXT}>{recipe.notes}</p>
+        </section>
+      ) : null}
     </>
   );
 };

@@ -9,6 +9,7 @@ export interface RecipeFormState {
   ingredients: Ingredient[];
   steps: string[];
   sourceUrl: string | null;
+  notes: string;
   visibility: Visibility;
 }
 
@@ -31,6 +32,7 @@ export const emptyForm = (): RecipeFormState => ({
   ingredients: [{ name: '', quantity: '' }],
   steps: [''],
   sourceUrl: null,
+  notes: '',
   visibility: 'private',
 });
 
@@ -42,6 +44,7 @@ export const formFromContent = (content: RecipeContent, visibility: Visibility =
   ingredients: content.ingredients.length > 0 ? content.ingredients.map((ingredient) => ({ name: ingredient.name, quantity: ingredient.quantity ?? '' })) : [{ name: '', quantity: '' }],
   steps: content.steps.length > 0 ? [...content.steps] : [''],
   sourceUrl: content.sourceUrl,
+  notes: content.notes ?? '',
   visibility,
 });
 
@@ -91,5 +94,6 @@ export const toRecipeInput = (state: RecipeFormState): RecipeInput => ({
   ingredients: filledIngredients(state),
   steps: filledSteps(state),
   sourceUrl: state.sourceUrl,
+  notes: state.notes.trim() || null,
   visibility: state.visibility,
 });
