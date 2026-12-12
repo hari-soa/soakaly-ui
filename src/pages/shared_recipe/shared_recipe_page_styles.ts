@@ -1,4 +1,4 @@
-export const PAGE = 'mx-auto max-w-4xl space-y-8';
+export const PAGE = 'space-y-8';
 
 export const BANNER = 'flex flex-wrap items-center justify-between gap-3 rounded-[var(--radius-card)] border border-butter bg-butter/30 px-5 py-4 text-sm';
 
