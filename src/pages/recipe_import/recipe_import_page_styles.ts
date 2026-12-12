@@ -1,4 +1,4 @@
-export const PAGE = 'mx-auto max-w-2xl space-y-6';
+export const PAGE = 'space-y-6';
 
 export const HEADER = 'space-y-2';
 
