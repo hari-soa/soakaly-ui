@@ -3,6 +3,7 @@ import { describeError } from '../../api/api_error';
 import { defaultProfileApi } from '../../features/profiles/profile_api';
 import type { ProfileApi } from '../../features/profiles/profile_api';
 import { useAuth } from '../../features/auth/auth_context';
+import { useOnlineStatus } from '../../features/offline/online_status';
 import { Button, buttonClassName } from '../ui/button';
 import { Link } from 'react-router';
 
@@ -18,6 +19,7 @@ export interface FollowButtonProps {
 export const FollowButton = ({ username, isFollowing, onChange, onError, small = false, api = defaultProfileApi }: FollowButtonProps) => {
   const { status } = useAuth();
   const [busy, setBusy] = useState(false);
+  const online = useOnlineStatus();
 
   if (status !== 'signed_in') {
     return (
@@ -44,7 +46,7 @@ export const FollowButton = ({ username, isFollowing, onChange, onError, small =
   };
 
   return (
-    <Button variant={isFollowing ? 'secondary' : 'primary'} small={small} loading={busy} onClick={toggle} aria-pressed={isFollowing} aria-label={`${isFollowing ? 'Unfollow' : 'Follow'} @${username}`}>
+    <Button variant={isFollowing ? 'secondary' : 'primary'} small={small} loading={busy} disabled={!online} title={online ? undefined : 'Needs an internet connection'} onClick={toggle} aria-pressed={isFollowing} aria-label={`${isFollowing ? 'Unfollow' : 'Follow'} @${username}`}>
       {isFollowing ? 'Following' : 'Follow'}
     </Button>
   );

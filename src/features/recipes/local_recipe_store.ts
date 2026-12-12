@@ -1,8 +1,8 @@
 import { UserFacingError } from '../../api/api_error';
 import { blobToDataUrl, LOCAL_MAX_SIDE, resizeImage } from './image_tools';
 import type { RecipeStore } from './recipe_store';
-import { PAGE_SIZE } from './recipe_store';
-import type { ImageChange, Recipe, RecipeInput, RecipeSummary } from './recipe_types';
+import { listFromRecipes } from './recipe_queries';
+import type { ImageChange, Recipe, RecipeInput } from './recipe_types';
 
 export const LOCAL_STORAGE_KEY = 'soakaly.recipes';
 
@@ -50,27 +50,6 @@ export const clearLocalRecipes = (): void => {
   }
 };
 
-const toSummary = (recipe: Recipe): RecipeSummary => ({
-  id: recipe.id,
-  title: recipe.title,
-  imageUrl: recipe.imageUrl,
-  category: recipe.category,
-  servings: recipe.servings,
-  prepTimeMinutes: recipe.prepTimeMinutes,
-  visibility: recipe.visibility,
-  owner: null,
-  createdAt: recipe.createdAt,
-  updatedAt: recipe.updatedAt,
-});
-
-const matchesQuery = (recipe: Recipe, query: string): boolean => {
-  const needle = query.trim().toLowerCase();
-  if (!needle) {
-    return true;
-  }
-  return recipe.title.toLowerCase().includes(needle) || recipe.ingredients.some((ingredient) => ingredient.name.toLowerCase().includes(needle));
-};
-
 const resolveImage = async (current: string | null, change: ImageChange): Promise<string | null> => {
   if (change.kind === 'keep') {
     return current;
@@ -82,17 +61,7 @@ const resolveImage = async (current: string | null, change: ImageChange): Promis
 };
 
 export const createLocalRecipeStore = (): RecipeStore => ({
-  list: async ({ categories, query, page }) => {
-    const matching = readLocalRecipes()
-      .filter((recipe) => categories.length === 0 || categories.includes(recipe.category))
-      .filter((recipe) => matchesQuery(recipe, query))
-      .sort((left, right) => right.createdAt.localeCompare(left.createdAt));
-    const start = (page - 1) * PAGE_SIZE;
-    return {
-      data: matching.slice(start, start + PAGE_SIZE).map(toSummary),
-      pagination: { page, limit: PAGE_SIZE, total: matching.length, totalPages: Math.max(1, Math.ceil(matching.length / PAGE_SIZE)) },
-    };
-  },
+  list: async (filters) => listFromRecipes(readLocalRecipes(), filters),
 
   get: async (id) => {
     const recipe = readLocalRecipes().find((entry) => entry.id === id);

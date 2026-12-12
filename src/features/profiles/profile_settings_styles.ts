@@ -21,3 +21,5 @@ export const FORM_ERROR = 'rounded-xl bg-danger/10 px-4 py-3 text-sm font-medium
 export const DANGER_SECTION = 'space-y-4 rounded-[var(--radius-card)] border border-danger/30 bg-card p-6 md:p-7';
 
 export const PRIVATE_NOTE = 'rounded-xl bg-paper px-4 py-3 text-sm text-ink-soft';
+
+export const OFFLINE_NOTICE = 'rounded-xl bg-butter/40 px-4 py-3 text-sm font-medium text-ink';

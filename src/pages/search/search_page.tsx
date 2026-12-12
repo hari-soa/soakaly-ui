@@ -7,6 +7,8 @@ import { Button } from '../../components/ui/button';
 import { defaultSearchApi } from '../../features/search/search_api';
 import type { SearchApi } from '../../features/search/search_api';
 import { useSearch } from '../../features/search/use_search';
+import { OnlineOnly } from '../../features/offline/online_only';
+import { useOnlineStatus } from '../../features/offline/online_status';
 import { useDebouncedValue } from '../../hooks/use_debounced_value';
 import { EMPTY, EMPTY_HAND, EMPTY_TEXT, ERROR, GRID, HAND, HEADER, LIST, MORE, PAGE, SEARCH, SKELETON, TAB, TAB_ACTIVE, TABS, TITLE } from './search_page_styles';
 
@@ -19,6 +21,7 @@ export interface SearchPageProps {
 }
 
 export const SearchPage = ({ api = defaultSearchApi }: SearchPageProps) => {
+  const online = useOnlineStatus();
   const [params, setParams] = useSearchParams();
   const tab: Tab = params.get('tab') === 'cooks' ? 'cooks' : 'recipes';
   const [query, setQuery] = useState(params.get('q') ?? '');
@@ -56,6 +59,18 @@ export const SearchPage = ({ api = defaultSearchApi }: SearchPageProps) => {
     );
 
   const results = tab === 'recipes' ? recipes : cooks;
+
+  if (!online) {
+    return (
+      <div className={PAGE}>
+        <div className={HEADER}>
+          <p className={HAND}>find inspiration</p>
+          <h1 className={TITLE}>Discover</h1>
+        </div>
+        <OnlineOnly what="Search">{null}</OnlineOnly>
+      </div>
+    );
+  }
 
   return (
     <div className={PAGE}>

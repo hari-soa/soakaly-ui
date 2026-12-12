@@ -2,6 +2,8 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState } 
 import type { ReactNode } from 'react';
 import { clearToken, readToken, saveToken, subscribeToToken } from '../../api/session_token';
 import type { Me, PersonName, RegisterInput } from '../../api/types';
+import { isNetworkError } from '../offline/offline_error';
+import { clearOfflineData, readCachedMe, writeCachedMe } from '../offline/offline_storage';
 import { defaultAuthApi } from './auth_api';
 import type { AuthApi } from './auth_api';
 
@@ -37,6 +39,13 @@ export const AuthProvider = ({ children, api = defaultAuthApi }: AuthProviderPro
   const [status, setStatus] = useState<AuthStatus>(() => (readToken() ? 'loading' : 'guest'));
   const [user, setUser] = useState<Me | null>(null);
   const [pendingRegistration, setPendingRegistration] = useState<PendingRegistration | null>(null);
+  const [refreshKey, setRefreshKey] = useState(0);
+
+  useEffect(() => {
+    const refresh = () => setRefreshKey((key) => key + 1);
+    window.addEventListener('online', refresh);
+    return () => window.removeEventListener('online', refresh);
+  }, []);
 
   useEffect(() => {
     if (!readToken()) {
@@ -47,24 +56,33 @@ export const AuthProvider = ({ children, api = defaultAuthApi }: AuthProviderPro
       .fetchMe()
       .then((me) => {
         if (!cancelled) {
+          writeCachedMe(me);
           setUser(me);
           setStatus('signed_in');
         }
       })
-      .catch(() => {
-        if (!cancelled) {
+      .catch((error: unknown) => {
+        if (cancelled) {
+          return;
+        }
+        const remembered = isNetworkError(error) ? readCachedMe() : null;
+        if (remembered) {
+          setUser(remembered);
+          setStatus('signed_in');
+        } else {
           setStatus('guest');
         }
       });
     return () => {
       cancelled = true;
     };
-  }, [api]);
+  }, [api, refreshKey]);
 
   useEffect(
     () =>
       subscribeToToken(() => {
         if (!readToken()) {
+          clearOfflineData();
           setUser(null);
           setStatus('guest');
         }
@@ -74,6 +92,7 @@ export const AuthProvider = ({ children, api = defaultAuthApi }: AuthProviderPro
 
   const openSession = useCallback((token: string, me: Me) => {
     saveToken(token);
+    writeCachedMe(me);
     setUser(me);
     setStatus('signed_in');
     setPendingRegistration(null);
@@ -105,7 +124,10 @@ export const AuthProvider = ({ children, api = defaultAuthApi }: AuthProviderPro
         const session = await api.register({ ...input, registrationToken: pendingRegistration.registrationToken });
         openSession(session.token, session.user);
       },
-      updateUser: setUser,
+      updateUser: (updated) => {
+        writeCachedMe(updated);
+        setUser(updated);
+      },
       signOut: () => {
         setPendingRegistration(null);
         clearToken();

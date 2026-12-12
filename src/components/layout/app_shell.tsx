@@ -1,5 +1,7 @@
 import { NavLink, Outlet } from 'react-router';
 import { InstallButton } from '../../features/install/install_button';
+import { OfflineBanner } from '../../features/offline/offline_banner';
+import { useRecipeSync } from '../../features/recipes/use_recipe_sync';
 import { PlusIcon } from '../icons/icons';
 import {
   BRAND,
@@ -25,11 +27,13 @@ import { NAV_ITEMS, NEW_RECIPE_PATH } from './nav_items';
 const MIDDLE_INDEX = 2;
 
 export const AppShell = () => {
+  useRecipeSync();
   const leftItems = NAV_ITEMS.slice(0, MIDDLE_INDEX);
   const rightItems = NAV_ITEMS.slice(MIDDLE_INDEX);
 
   return (
     <div className={SHELL}>
+      <OfflineBanner />
       <header className={TOP_BAR}>
         <div className={TOP_BAR_INNER}>
           <NavLink to="/" className={BRAND} aria-label="Soakaly home">
