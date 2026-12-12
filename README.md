@@ -40,25 +40,51 @@ Frontend of Soakaly, a recipe notebook where an AI writes the recipe from a link
 
 ## Structure
 
-```
-src/app/                Router setup and route table
-src/api/                HTTP client, API errors, API types and the stored session token
-src/features/auth/      Auth context, Google and Apple sign in, username rules
-src/hooks/              Shared hooks
-src/components/layout/  App shell with the top bar (desktop) and the tab bar (mobile)
-src/components/icons/   Inline SVG icons
-src/components/ui/      Buttons and form fields
-src/components/recipes/ Recipe card, poster, category chips and recipe form
-src/features/ai/        AI draft API client and import file rules
-src/features/profiles/  Profile API client and the account settings form
-src/components/profiles/ Avatar, follow button and user rows
-src/features/search/    Search API client and the paged search hook
-src/features/sharing/   Sharing API client and the share sheet
-src/features/recipes/   Recipe stores (device and API), form state, image tools, library hook
-src/config/             Environment values
-src/pages/              One folder per page, with its styles
-src/styles/             Global theme: colors, fonts, paper background
-tests/                  Unit tests
+```mermaid
+flowchart TD
+  MAIN["main.tsx<br/>Entry point, router and auth provider"]
+  STYLES["styles/<br/>Global theme: colors, fonts, paper background"]
+  APP["app/<br/>Router setup and route table"]
+  PAGES["pages/<br/>One folder per page, with its styles"]
+
+  subgraph UI["Interface"]
+    direction LR
+    LAYOUT["components/layout<br/>App shell: top bar (desktop), tab bar (mobile)"]
+    RECIPES_UI["components/recipes<br/>Recipe card, poster, category chips, recipe form"]
+    PROFILES_UI["components/profiles<br/>Avatar, follow button, user rows"]
+    UI_KIT["components/ui<br/>Buttons and form fields"]
+    ICONS["components/icons<br/>Inline SVG icons"]
+  end
+
+  subgraph FEATURES["features/"]
+    direction LR
+    AUTH["auth<br/>Auth context, Google and Apple sign in, username rules"]
+    RECIPES["recipes<br/>Recipe stores (device and API), form state, image tools, library hook"]
+    AI["ai<br/>AI draft API client, import file rules"]
+    PROFILES["profiles<br/>Profile API client, account settings form"]
+    SEARCH["search<br/>Search API client, paged search hook"]
+    SHARING["sharing<br/>Sharing API client, share sheet"]
+  end
+
+  HOOKS["hooks/<br/>Shared hooks"]
+  API["api/<br/>HTTP client, errors, types, stored session token"]
+  CONFIG["config/<br/>Environment values"]
+  TESTS["tests/<br/>Unit tests"]
+
+  MAIN --> APP
+  MAIN --> STYLES
+  MAIN --> AUTH
+  APP --> PAGES
+  PAGES --> UI
+  PAGES --> FEATURES
+  PAGES --> HOOKS
+  UI <--> FEATURES
+  FEATURES --> HOOKS
+  FEATURES --> API
+  API --> CONFIG
+  TESTS -. covers .-> PAGES
+  TESTS -. covers .-> FEATURES
+  TESTS -. covers .-> API
 ```
 
 ## Features
