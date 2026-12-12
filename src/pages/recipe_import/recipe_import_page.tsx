@@ -7,6 +7,8 @@ import { Field } from '../../components/ui/field';
 import { defaultAiApi } from '../../features/ai/ai_api';
 import type { AiApi } from '../../features/ai/ai_api';
 import { IMPORT_FILE_ACCEPT, needsResize, validateImportFile } from '../../features/ai/file_rules';
+import { OnlineOnly } from '../../features/offline/online_only';
+import { useOnlineStatus } from '../../features/offline/online_status';
 import { resizeImage } from '../../features/recipes/image_tools';
 import {
   CARD,
@@ -46,6 +48,7 @@ export interface RecipeImportPageProps {
 }
 
 export const RecipeImportPage = ({ api = defaultAiApi }: RecipeImportPageProps) => {
+  const online = useOnlineStatus();
   const navigate = useNavigate();
   const fileInputId = useId();
   const [source, setSource] = useState<Source>('link');
@@ -107,6 +110,18 @@ export const RecipeImportPage = ({ api = defaultAiApi }: RecipeImportPageProps) 
       }
     }
   };
+
+  if (!online) {
+    return (
+      <div className={PAGE}>
+        <div className={HEADER}>
+          <p className={HAND}>let the AI take notes</p>
+          <h1 className={TITLE}>Write a recipe from a source</h1>
+        </div>
+        <OnlineOnly what="AI import">{null}</OnlineOnly>
+      </div>
+    );
+  }
 
   return (
     <div className={PAGE}>
