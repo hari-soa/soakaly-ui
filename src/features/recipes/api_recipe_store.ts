@@ -20,9 +20,9 @@ const applyImageChange = async (client: HttpClient, recipe: Recipe, change: Imag
 };
 
 export const createApiRecipeStore = (client: HttpClient): RecipeStore => ({
-  list: ({ categories, query, page }) =>
+  list: ({ categories, query, page, limit }) =>
     client.get<RecipePage>('/recipes', {
-      query: { category: categories.join(','), q: query.trim(), page, limit: PAGE_SIZE },
+      query: { category: categories.join(','), q: query.trim(), page, limit: limit ?? PAGE_SIZE },
     }),
   get: (id) => client.get<Recipe>(`/recipes/${id}`),
   create: async (input: RecipeInput, image) => applyImageChange(client, await client.post<Recipe>('/recipes', { body: input }), image),
