@@ -6,7 +6,9 @@ import { Button } from '../../components/ui/button';
 import { Field } from '../../components/ui/field';
 import { defaultAiApi } from '../../features/ai/ai_api';
 import type { AiApi } from '../../features/ai/ai_api';
+import type { AiLanguage } from '../../features/ai/ai_language';
 import { IMPORT_FILE_ACCEPT, needsResize, validateImportFile } from '../../features/ai/file_rules';
+import { LanguageDialog } from '../../features/ai/language_dialog';
 import { OnlineOnly } from '../../features/offline/online_only';
 import { useOnlineStatus } from '../../features/offline/online_status';
 import { resizeImage } from '../../features/recipes/image_tools';
@@ -57,6 +59,7 @@ export const RecipeImportPage = ({ api = defaultAiApi }: RecipeImportPageProps) 
   const [file, setFile] = useState<File | null>(null);
   const [dragging, setDragging] = useState(false);
   const [working, setWorking] = useState(false);
+  const [choosingLanguage, setChoosingLanguage] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const controller = useRef<AbortController | null>(null);
 
@@ -79,8 +82,16 @@ export const RecipeImportPage = ({ api = defaultAiApi }: RecipeImportPageProps) 
 
   const canSubmit = source === 'link' ? url.trim().length > 0 : source === 'text' ? text.trim().length >= MIN_TEXT_LENGTH : file !== null;
 
-  const handleSubmit = async (event: FormEvent) => {
+  const handleSubmit = (event: FormEvent) => {
     event.preventDefault();
+    if (!canSubmit || working) {
+      return;
+    }
+    setChoosingLanguage(true);
+  };
+
+  const startDraft = async (language: AiLanguage) => {
+    setChoosingLanguage(false);
     if (!canSubmit || working) {
       return;
     }
@@ -93,12 +104,12 @@ export const RecipeImportPage = ({ api = defaultAiApi }: RecipeImportPageProps) 
     try {
       let draft;
       if (source === 'link') {
-        draft = await api.draftFromUrl(url.trim(), current.signal);
+        draft = await api.draftFromUrl(url.trim(), language, current.signal);
       } else if (source === 'text') {
-        draft = await api.draftFromText(text.trim(), current.signal);
+        draft = await api.draftFromText(text.trim(), language, current.signal);
       } else if (file) {
         const upload = needsResize(file) ? await resizeImage(file, 1600) : file;
-        draft = await api.draftFromFile(upload, file.name, current.signal);
+        draft = await api.draftFromFile(upload, file.name, language, current.signal);
       } else {
         return;
       }
@@ -206,6 +217,8 @@ export const RecipeImportPage = ({ api = defaultAiApi }: RecipeImportPageProps) 
           Write the recipe
         </Button>
       </form>
+
+      {choosingLanguage ? <LanguageDialog onChoose={startDraft} onCancel={() => setChoosingLanguage(false)} /> : null}
 
       <p className={FOOTNOTE}>
         Prefer to write it yourself?{' '}
