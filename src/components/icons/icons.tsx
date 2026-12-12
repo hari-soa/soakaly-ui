@@ -65,3 +65,11 @@ export const UsersIcon = (props: IconProps) => (
     <path d="M16 6a3 3 0 0 1 0 5.5M17.5 14.5c1.8.5 3 2 3.5 4.5" />
   </svg>
 );
+
+export const DownloadIcon = (props: IconProps) => (
+  <svg {...BASE_PROPS} {...props}>
+    <path d="M12 4v11" />
+    <path d="m7.5 11 4.5 4.5 4.5-4.5" />
+    <path d="M5 19.5h14" />
+  </svg>
+);
